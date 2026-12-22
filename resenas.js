@@ -94,7 +94,7 @@
     '.mrs-t{max-width:640px;margin:18px auto 0}.mrs-t *:not(iframe):not(:has(iframe)){display:none!important}.mrs-t iframe{width:100%!important}'+
     '.mrs-app{text-align:center;font-size:12px;color:#7a6f6a;margin:16px 0 0}'+
     '@media(max-width:767px){.mrs{margin:40px 0 28px;padding:0}.mrs h2,.mrs-sub{padding:0 20px}'+
-    '.mrs-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}'+
+    '.mrs-l{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scroll-padding-left:20px;-webkit-overflow-scrolling:touch}'+
     '.mrs-c{flex:0 0 82%;scroll-snap-align:start}.mrs-b{padding:0 20px}.mrs-t{padding:0 20px}}';
 
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
