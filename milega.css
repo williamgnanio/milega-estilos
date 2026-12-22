@@ -384,3 +384,8 @@ a.dato .ser:after{content:' ›'}
 .mlg-sec.mlg-estampa .mlg-tile,.mlg-sec.mlg-estampa .mlg-tile.destacada{background:rgba(234,220,208,.76)!important;border:1px solid #C9A86A!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .mlg-sec.mlg-estampa .mlg-tile h3,.mlg-sec.mlg-estampa .mlg-tile.destacada h3{color:#800000!important}
 .mlg-sec.mlg-estampa .mlg-tile p,.mlg-sec.mlg-estampa .mlg-tile.destacada p{color:#4A403B!important;opacity:1}
+/* Ajustes por el editor de Tiendanube (22/12): cambia b por strong y no admite div dentro de links */
+.mlg-piezas strong{font-family:'Lora',serif;font-weight:400;font-size:16px;display:block}
+.mlg-colinfo strong,.mlg-cuotas strong{color:var(--bordo);font-weight:500}
+.mlg-qa strong{color:var(--negro);font-weight:600}
+.mlg-foto span.cap{display:block}
