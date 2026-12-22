@@ -100,7 +100,7 @@
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function estrellas(n){var s=el('span','mrs-st'),k=Math.round(n);s.setAttribute('role','img');s.setAttribute('aria-label',n+' de 5 estrellas');
     s.appendChild(document.createTextNode('★★★★★'.slice(0,k)));if(k<5)s.appendChild(el('i','','★★★★★'.slice(k)));return s;}
-  function lindo(n){n=n.toLowerCase().replace(/\s+/g,' ').trim();return n.charAt(0).toUpperCase()+n.slice(1);}
+  function lindo(n){n=n.toLowerCase().replace(/\s+/g,' ').trim();return n.replace(/(^|[\s(/])([^\s(/])/g,function(_,a,b){return a+b.toUpperCase();}).replace(/ (Con|En|De) /g,function(x){return x.toLowerCase();}).replace(/\bI+\b/gi,function(x){return x.toUpperCase();});}
   function tarjeta(r,rotulo,clase,compro){
     var c=el('li','mrs-c'),f=new Date(r.d);
     c.appendChild(el('span','mrs-r '+clase,rotulo));c.appendChild(estrellas(r.e));
