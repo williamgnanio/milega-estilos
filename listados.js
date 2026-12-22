@@ -53,22 +53,32 @@
   }
   function primeraPalabra(e){var n=e.querySelector('.js-item-name');return ((n?n.textContent:e.textContent)||'').trim().toUpperCase().split(/\s+/)[0]||'';}
   function tabla(){return document.querySelector('.js-product-table');}
+  var cargado=false,cargando=false,esperan=[];
   function cargarTodo(listo){
-    var T=tabla();if(!T){listo();return;}
-    var msg=document.querySelector('.mlgl-cargando');
-    var vueltas=0;
-    (function paso(){
-      var lm=document.querySelector('.js-load-more');var a=lm&&lm.querySelector('a');
-      var visible=lm&&lm.offsetParent!==null&&getComputedStyle(lm).display!=='none';
-      if(!a||!visible||vueltas>60){if(msg)msg.remove();listo();return;}
-      if(!msg){msg=document.createElement('div');msg.className='mlgl-cargando';msg.textContent='Cargando todas las prendas…';T.parentNode.insertBefore(msg,T.nextSibling);}
-      vueltas++;var antes=T.querySelectorAll('.js-item-product').length;a.click();
-      var t0=Date.now();(function esperar(){var ahora=T.querySelectorAll('.js-item-product').length;
-        if(ahora>antes||Date.now()-t0>6000)setTimeout(paso,150);else setTimeout(esperar,150);})();
+    /* Trae las páginas siguientes de la colección (?page=2, 3, …) y suma a la grilla las prendas que faltan. */
+    if(cargado){listo();return;}esperan.push(listo);if(cargando)return;cargando=true;
+    var T=tabla();if(!T){cargado=true;esperan.forEach(function(f){f();});return;}
+    var msg=document.createElement('div');msg.className='mlgl-cargando';msg.textContent='Cargando todas las prendas de la colección…';T.parentNode.insertBefore(msg,T.nextSibling);
+    var base=location.pathname,qs=new URLSearchParams(location.search);
+    function url(p){qs.set('page',p);return base+'?'+qs.toString();}
+    function pagina(p){return fetch(url(p),{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
+      var d=new DOMParser().parseFromString(t,'text/html');return [].slice.call(d.querySelectorAll('.js-product-table .js-item-product'));});}
+    var p=2,lote=4;
+    (function siguiente(){
+      var ps=[];for(var k=0;k<lote;k++)ps.push(pagina(p+k));p+=lote;
+      Promise.all(ps).then(function(res){
+        var fin=false;res.forEach(function(items){if(!items.length){fin=true;return;}
+          items.forEach(function(e){var id=e.getAttribute('data-product-id');if(id&&T.querySelector('.js-item-product[data-product-id="'+id+'"]'))return;T.appendChild(document.importNode(e,true));});});
+        if(fin||p>60){msg.remove();cargado=true;cargando=false;var l=esperan;esperan=[];l.forEach(function(f){f();});}else siguiente();
+      }).catch(function(){msg.remove();cargado=true;cargando=false;var l=esperan;esperan=[];l.forEach(function(f){f();});});
     })();
   }
+  function sinRepetidos(){
+    var T=tabla();if(!T)return;var vistos={};
+    T.querySelectorAll('.js-item-product').forEach(function(e){var id=e.getAttribute('data-product-id');if(!id)return;if(vistos[id])e.remove();else vistos[id]=1;});
+  }
   function aplicar(){
-    var T=tabla();if(!T)return;var t=tipoActivo!=null?TIPOS[tipoActivo]:null;var re=t&&t.re;var n=0;
+    var T=tabla();if(!T)return;if(cargado)sinRepetidos();var t=tipoActivo!=null?TIPOS[tipoActivo]:null;var re=t&&t.re;var n=0;
     T.querySelectorAll('.js-item-product').forEach(function(e){var ok=!re||re.test(primeraPalabra(e));e.style.display=ok?'':'none';if(ok)n++;});
     var h=T.querySelector('.mlg-historia'),lk=T.querySelector('.mlg-lookcard');
     if(h)h.style.display=(!re||re.test('VESTIDO'))&&T.querySelector('.js-item-product')?'':'none';
