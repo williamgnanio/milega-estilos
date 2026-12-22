@@ -11,7 +11,7 @@
   }
   limpiar();
   css('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Red+Hat+Display:wght@400;500;700&display=swap');
-  css('https://cdn.jsdelivr.net/gh/williamgnanio/milega-estilos@main/milega.css');
+  css('https://cdn.jsdelivr.net/gh/williamgnanio/milega-estilos@1481e17/milega.css'); /* versión fija: el caché de @main tarda; al cambiar milega.css, actualizar este hash */
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',limpiar);
 })();
 
