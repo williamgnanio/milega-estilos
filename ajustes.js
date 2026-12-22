@@ -35,7 +35,7 @@
   function banner(){
     if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;
     document.querySelectorAll('.category-hero .category-banner img').forEach(function(im){
-      if(im.dataset.mlg)return;im.dataset.mlg=1;if(im.getAttribute('srcset')||im.getAttribute('data-srcset'))im.setAttribute('sizes','260vw');
+      if(im.dataset.mlg)return;im.dataset.mlg=1;if(im.getAttribute('srcset')||im.getAttribute('data-srcset'))im.setAttribute('sizes','400vw');
       else if(/-\d+-\d+\.webp/.test(im.src))im.src=im.src.replace(/-\d+-\d+\.webp/,'-1024-1024.webp');
     });
   }
