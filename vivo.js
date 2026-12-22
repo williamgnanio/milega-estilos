@@ -30,7 +30,8 @@
   }
   function estilos(){
     if(document.getElementById('mlgVivoCss'))return;var s=document.createElement('style');s.id='mlgVivoCss';
-    s.textContent='.mlg-piezas li.agotada{opacity:.55}.mlg-piezas li.agotada .pr{text-decoration:line-through}'+
+    s.textContent='.mlg-lookarmado .mlg-btn.agregar,.mlg-lookarmado .mlg-btn.lleno.agregar{background:transparent!important;color:#1f1f1f!important;border:1px solid #1f1f1f!important}.mlg-lookarmado .mlg-btn.agregar:hover{background:#1f1f1f!important;color:#fff!important}'+
+      '.mlg-piezas li.agotada{opacity:.55}.mlg-piezas li.agotada .pr{text-decoration:line-through}'+
       '.mlg-piezas .mlg-agot{display:inline-block;margin-top:3px;font:600 11px "Red Hat Display",sans-serif;color:#73202F;letter-spacing:.3px;text-transform:uppercase}'+
       '.mlg-talles{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mlg-talles button{font:500 12px "Red Hat Display",sans-serif;padding:3px 9px;border:1px solid #d9cbbd;border-radius:14px;background:#fff;color:#3a3030;cursor:pointer;line-height:1.4}'+
       '.mlg-talles button[aria-pressed=true]{border-color:#B08D57;background:#F6EFE6;color:#1f1f1f;font-weight:600}.mlg-talles button:disabled{opacity:.4;text-decoration:line-through;cursor:default}'+
