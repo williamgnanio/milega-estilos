@@ -29,7 +29,8 @@
     });
   }
   function estilos(){
-    if(document.getElementById('mlgVivoCss'))return;var s=document.createElement('style');s.id='mlgVivoCss';
+    var y=document.getElementById('mlgVivoCss');if(y&&y.sheet&&y.sheet.cssRules.length)return;if(y)y.remove();/* cargar.js borra reglas mlg- de las hojas que ya están: se vuelve a poner si quedó vacía */
+    var s=document.createElement('style');s.id='mlgVivoCss';
     s.textContent='.mlg-lookarmado .mlg-btn.agregar,.mlg-lookarmado .mlg-btn.lleno.agregar{background:transparent!important;color:#1f1f1f!important;border:1px solid #1f1f1f!important}.mlg-lookarmado .mlg-btn.agregar:hover{background:#1f1f1f!important;color:#fff!important}'+
       '.mlg-piezas li.agotada{opacity:.55}.mlg-piezas li.agotada .pr{text-decoration:line-through}'+
       '.mlg-piezas .mlg-agot{display:inline-block;margin-top:3px;font:600 11px "Red Hat Display",sans-serif;color:#73202F;letter-spacing:.3px;text-transform:uppercase}'+
@@ -101,6 +102,8 @@
     var b=e.target.closest&&e.target.closest('.mlg-lookarmado .agregar');if(!b)return;
     e.preventDefault();e.stopImmediatePropagation();agregar(b.closest('.mlg-lookarmado'),b);
   },true);
+  function reEst(){if(document.querySelector('.mlg-lookarmado'))estilos();}
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(reEst,0);});window.addEventListener('load',reEst);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
   new MutationObserver(function(){iniciar();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
