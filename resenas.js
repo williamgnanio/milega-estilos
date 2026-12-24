@@ -25,12 +25,11 @@
      Se suman solas las que Trusty tiene marcadas como reseña de la tienda. */
   var DE_TIENDA=['6b18c82d096598bdff0993ec','6b1d7782096598bdff0c8ca1','6a7fcf3e6cdf4d6f9b38b25f','6aad74779154497b264b240d',
     '6a32e1e6507539e281585d01','6a32e1e6507539e281585d40','6a32e1e1507539e281585ba9','6a32e1e3507539e281585c33','6a32e1e0507539e281585b7e'];
-  /* Para mostrar una reseña en OTRA prenda se usan solo las que dejó la clienta en la web (la fecha coincide con la de carga)
-     y los mensajes de clientas transcriptos (tanda del 17/6/2026, de 6a32e1df a 6a32e1e6). El resto de la carga masiva
-     de ese día queda solo en su propia prenda. */
+  /* La carga masiva del 17/6/2026 (ids 6a32e0.. a 6a32e7..) queda solo en su propia prenda, salvo los mensajes de clientas
+     transcriptos (6a32e1df a 6a32e1e6). Todo lo que se cargó o se cargue por fuera de esa tanda puede acompañar al mismo modelo. */
   function propia(r){
     var t=parseInt(r.i.slice(0,8),16);
-    return (t>=0x6a32e1df&&t<=0x6a32e1e6)||Math.abs(t*1000-Date.parse(r.d))<2*864e5;
+    return (t>=0x6a32e1df&&t<=0x6a32e1e6)||t<0x6a32e000||t>=0x6a32e800;
   }
 
   var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
